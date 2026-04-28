@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Balance Sheet Snapshot</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#e9fbf4,#eaf4ff);
+color:#1d2437;
+}
+
+header{
+height:78px;
+background:#dcebff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 34px;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:30px;
+font-weight:900;
+color:#0d2364;
+}
+
+.user{
+display:flex;
+align-items:center;
+gap:12px;
+font-weight:800;
+color:#1d4ed8;
+}
+
+.avatar{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#2f7cff;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:900;
+}
+
+.app{
+display:grid;
+grid-template-columns:260px 1fr;
+min-height:calc(100vh - 78px);
+}
+
+.sidebar{
+background:#50a7f7;
+padding:18px;
+color:white;
+z-index:1;
+}
+
+.nav{
+padding:15px 16px;
+border-radius:12px;
+margin-bottom:12px;
+font-weight:700;
+}
+
+.nav.active{
+background:#2f7cff;
+}
+
+main{
+padding:28px;
+max-width:1120px;
+width:100%;
+margin:auto;
+position:relative;
+z-index:5;
+}
+
+.screen{
+display:none;
+position:relative;
+z-index:10;
+}
+
+.screen.active{
+display:block;
+}
+
+.hero{
+background:linear-gradient(135deg,#246eff,#4d2fdc);
+color:white;
+border-radius:24px;
+padding:38px;
+box-shadow:0 18px 40px rgba(31,60,108,.18);
+display:grid;
+grid-template-columns:1fr 160px;
+gap:25px;
+align-items:center;
+position:relative;
+z-index:10;
+}
+
+.hero h1{
+font-size:44px;
+margin:0 0 12px;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.6;
+}
+
+.heroIcon{
+height:150px;
+border-radius:28px;
+background:rgba(255,255,255,.15);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:72px;
+}
+
+.pill{
+display:inline-block;
+background:white;
+color:#566176;
+padding:8px 16px;
+border-radius:999px;
+font-weight:800;
+margin-bottom:18px;
+box-shadow:0 5px 16px rgba(0,0,0,.08);
+}
+
+.card{
+background:white;
+border-radius:24px;
+padding:28px;
+margin-top:22px;
+box-shadow:0 18px 40px rgba(31,60,108,.14);
+position:relative;
+z-index:20;
+}
+
+.lessonBox{
+display:grid;
+grid-template-columns:70px 1fr;
+gap:18px;
+align-items:start;
+background:white;
+border-radius:22px;
+padding:24px;
+margin:20px 0;
+box-shadow:0 15px 35px rgba(31,60,108,.12);
+position:relative;
+z-index:20;
+}
+
+.icon{
+width:60px;
+height:60px;
+border-radius:17px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+background:#2f7cff;
+color:white;
+}
+
+.green{background:#12c987}
+.purple{background:#9b4dff}
+.orange{background:#ff8c3d}
+.red{background:#ff5c5c}
+
+h2{
+font-size:36px;
+margin:10px 0;
+}
+
+h3{
+font-size:23px;
+margin:0 0 8px;
+}
+
+p{
+line-height:1.55;
+}
+
+.equation{
+background:#eef6ff;
+border-left:6px solid #2f7cff;
+padding:16px;
+border-radius:15px;
+font-size:24px;
+font-weight:900;
+text-align:center;
+margin:14px 0;
+}
+
+.takeaways{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+
+.takeaway{
+background:#f4f8ff;
+padding:16px;
+border-radius:15px;
+font-weight:800;
+}
+
+.btn{
+background:#2f7cff;
+color:white;
+border:none;
+border-radius:14px;
+padding:14px 24px;
+font-size:17px;
+font-weight:900;
+cursor:pointer;
+box-shadow:0 10px 22px rgba(47,124,255,.28);
+position:relative;
+z-index:30;
+}
+
+.btn:hover{
+transform:translateY(-1px);
+}
+
+.btnMint{
+background:#58d8b9;
+}
+
+.center{text-align:center}
+
+.activity{
+background:#fffbea;
+border:1px solid #f1e7b8;
+}
+
+.scenario{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+margin:18px 0;
+}
+
+.mini{
+background:#d9faed;
+padding:18px;
+border-radius:16px;
+font-weight:800;
+}
+
+input{
+width:100%;
+max-width:360px;
+padding:15px;
+border-radius:14px;
+border:2px solid #d6e1ee;
+font-size:20px;
+font-weight:800;
+position:relative;
+z-index:999;
+background:white;
+color:#1d2437;
+pointer-events:auto;
+}
+
+.feedback{
+font-weight:900;
+font-size:18px;
+margin-top:14px;
+}
+
+.progress{
+background:#dde3ec;
+border-radius:999px;
+height:10px;
+overflow:hidden;
+margin:14px 0 24px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#17c78a,#2f7cff);
+}
+
+.option{
+display:block;
+width:100%;
+background:#dffbed;
+border:none;
+border-radius:14px;
+padding:16px;
+margin:12px 0;
+text-align:left;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+position:relative;
+z-index:30;
+}
+
+.correct{
+background:#bdf2d8!important;
+border:2px solid #10b981;
+}
+
+.wrong{
+background:#ffd7d7!important;
+border:2px solid #ef4444;
+}
+
+.resultBig{
+font-size:56px;
+font-weight:900;
+color:#14367f;
+}
+
+@media(max-width:850px){
+.app{
+grid-template-columns:1fr;
+}
+
+.sidebar{
+display:none;
+}
+
+header{
+padding:0 18px;
+}
+
+.user span{
+display:none;
+}
+
+main{
+padding:18px;
+}
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.heroIcon{
+display:none;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+.lessonBox{
+grid-template-columns:1fr;
+}
+
+.takeaways,.scenario{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MoneyLens</div>
+<div class="user">
+<div class="avatar">E</div>
+Enrique Saenz
+<span style="color:#111a3d;">1214 XP</span>
+</div>
+</header>
+
+<div class="app">
+
+<aside class="sidebar">
+<div class="nav active">🏠 Home</div>
+<div class="nav">🎯 Learning Path</div>
+<div class="nav">⚡ Quick Quiz</div>
+<div class="nav">🎮 Games</div>
+<div class="nav">📖 Case Study</div>
+<div class="nav">🧮 Financial Tools</div>
+<div class="nav">💵 Money Decisions</div>
+<div class="nav">🏆 Certificate</div>
+</aside>
+
+<main>
+
+<section id="intro" class="screen active">
+<div class="hero">
+<div>
+<div class="pill">Balance Sheet Lesson</div>
+<h1>The Balance Sheet Snapshot: Your Financial GPS</h1>
+<h3>By: Enrique Saenz</h3>
+<p>
+A balance sheet allows you to see instantly if a company is a
+“financial fortress” or on the verge of bankruptcy. It helps business
+owners and investors understand a company’s true net worth.
+</p>
+<button class="btn btnMint" onclick="show('lesson')">Start</button>
+</div>
+<div class="heroIcon">🧭</div>
+</div>
+</section>
+
+<section id="lesson" class="screen">
+<div class="center">
+<div class="pill">Step 1 of 3</div>
+<h2>The Basics</h2>
+<p>Simple, quick, and useful for real life.</p>
+</div>
+
+<div class="lessonBox">
+<div class="icon">💡</div>
+<div>
+<h3>What is it?</h3>
+<p>A balance sheet is a financial snapshot. It shows what a company owns and owes on one specific day.</p>
+</div>
+</div>
+
+<div class="lessonBox">
+<div class="icon green">🌎</div>
+<div>
+<h3>Why it matters</h3>
+<p>It shows the financial health of a business. You can see if it has enough cash or too much debt.</p>
+</div>
+</div>
+
+<div class="lessonBox">
+<div class="icon purple">⚖️</div>
+<div>
+<h3>The Accounting Equation</h3>
+<div class="equation">Assets = Liabilities + Equity</div>
+<p><b>Assets:</b> things the company owns.</p>
+<p><b>Liabilities:</b> money the company owes.</p>
+<p><b>Equity:</b> what is left for the owners.</p>
+</div>
+</div>
+
+<div class="lessonBox">
+<div class="icon orange">🌯</div>
+<div>
+<h3>Real-Life Example: Chipotle</h3>
+<p>In 2023, Chipotle had about <b>$1.9 billion in cash</b> and <b>$0 debt</b>, making it look like a “financial fortress.”</p>
+</div>
+</div>
+
+<div class="lessonBox">
+<div class="icon red">⚠️</div>
+<div>
+<h3>Common Mistake</h3>
+<p>Do not mix personal items with business items. Only include what the business owns or owes.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Key Takeaways</h3>
+<div class="takeaways">
+<div class="takeaway">✅ Snapshot: one specific date</div>
+<div class="takeaway">✅ Balance: both sides must equal</div>
+<div class="takeaway">✅ Liquidity: how fast assets become cash</div>
+<div class="takeaway">✅ Current: used or paid within one year</div>
+</div>
+<br>
+<button class="btn" onclick="show('activity')">Next →</button>
+</div>
+</section>
+
+<section id="activity" class="screen">
+<div class="center">
+<div class="pill">Step 2 of 3</div>
+<h2>The Sneaker Startup</h2>
+<p>Calculate your business equity.</p>
+</div>
+
+<div class="card activity">
+<h3>Scenario</h3>
+<p>You start a sneaker resale business.</p>
+
+<div class="scenario">
+<div class="mini">💵 Asset: $1,000 cash in the bank</div>
+<div class="mini">🤝 Liability: $300 loan from your brother</div>
+</div>
+
+<h3>What is your Equity?</h3>
+<p>Hint: Assets - Liabilities = Equity</p>
+
+<input id="equityInput" type="number" inputmode="numeric" placeholder="Example: 700">
+<br><br>
+<button class="btn btnMint" onclick="checkEquity()">Check Answer</button>
+<p id="activityFeedback" class="feedback"></p>
+
+<button id="quizStart" class="btn" style="display:none;" onclick="startQuiz()">Start Quiz</button>
+</div>
+</section>
+
+<section id="quiz" class="screen">
+<div class="card">
+<div class="pill" id="qCount">Question 1 of 8</div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<h2 id="questionText"></h2>
+<div id="options"></div>
+<p id="quizFeedback" class="feedback"></p>
+<button id="nextBtn" class="btn" style="display:none;" onclick="nextQuestion()">Next</button>
+</div>
+</section>
+
+<section id="results" class="screen">
+<div class="card center">
+<div class="pill">Final Results</div>
+<h2>Balance Sheet Score</h2>
+<div id="scoreBig" class="resultBig"></div>
+<p id="percentText"></p>
+<h3 id="resultMessage"></h3>
+<button class="btn" onclick="location.reload()">Retry</button>
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+let current = 0;
+let score = 0;
+let answered = false;
+
+const questions = [
+{
+q:"What does a balance sheet represent?",
+options:["Total sales for the year","A snapshot of a company at a single point in time","A list of all employees","A plan for future marketing"],
+answer:1,
+exp:"It shows the financial position on a specific day."
+},
+{
+q:"What is the Accounting Equation?",
+options:["Assets = Liabilities - Equity","Assets + Liabilities = Equity","Assets = Liabilities + Equity","Income - Expenses = Assets"],
+answer:2,
+exp:"Both sides must always perfectly balance."
+},
+{
+q:"Which of these is a Current Asset?",
+options:["A 30-year mortgage","Cash in a checking account","A factory building","Long-term debt"],
+answer:1,
+exp:"Cash is current because it can be used right away."
+},
+{
+q:"What does Liquidity mean?",
+options:["The amount of profit made","How fast an asset can become cash","The total amount of debt","The product a company sells"],
+answer:1,
+exp:"Liquidity means how quickly something can turn into cash."
+},
+{
+q:"If a company has $10,000 in Assets and $4,000 in Liabilities, what is Equity?",
+options:["$14,000","$4,000","$10,000","$6,000"],
+answer:3,
+exp:"$10,000 - $4,000 = $6,000."
+},
+{
+q:"Which item is a liability?",
+options:["Inventory","Accounts Payable","Cash","Equipment"],
+answer:1,
+exp:"Accounts Payable is money owed to suppliers."
+},
+{
+q:"What are Intangible Assets?",
+options:["Cash and coins","Delivery trucks","Things you can't touch, like trademarks","Unpaid bills"],
+answer:2,
+exp:"Intangible assets have value but are not physical."
+},
+{
+q:"What are Retained Earnings?",
+options:["Vacation money","Profits kept in the business","A bank loan","Office chairs"],
+answer:1,
+exp:"Retained earnings are profits kept to help the business grow."
+}
+];
+
+function show(id){
+document.querySelectorAll(".screen").forEach(screen => {
+screen.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+function checkEquity(){
+const input = document.getElementById("equityInput");
+const val = Number(input.value);
+const fb = document.getElementById("activityFeedback");
+
+if(input.value === ""){
+fb.style.color = "#d63b3b";
+fb.textContent = "Type your answer first.";
+return;
+}
+
+if(val === 700){
+fb.style.color = "#0c9b65";
+fb.textContent = "Correct! Assets ($1,000) - Liabilities ($300) = Equity ($700).";
+document.getElementById("quizStart").style.display = "inline-block";
+} else {
+fb.style.color = "#d63b3b";
+fb.textContent = "Not quite. Use Assets - Liabilities: 1,000 - 300.";
+}
+}
+
+function startQuiz(){
+current = 0;
+score = 0;
+show("quiz");
+loadQuestion();
+}
+
+function loadQuestion(){
+answered = false;
+const q = questions[current];
+
+document.getElementById("qCount").textContent = "Question " + (current+1) + " of 8";
+document.getElementById("bar").style.width = (current / questions.length * 100) + "%";
+document.getElementById("questionText").textContent = q.q;
+document.getElementById("quizFeedback").textContent = "";
+document.getElementById("nextBtn").style.display = "none";
+
+const box = document.getElementById("options");
+box.innerHTML = "";
+
+q.options.forEach((option,index)=>{
+const btn = document.createElement("button");
+btn.className = "option";
+btn.textContent = option;
+btn.onclick = () => selectAnswer(index,btn);
+box.appendChild(btn);
+});
+}
+
+function selectAnswer(index,btn){
+if(answered) return;
+answered = true;
+
+const q = questions[current];
+const buttons = document.querySelectorAll(".option");
+
+buttons.forEach((b,i)=>{
+b.disabled = true;
+if(i === q.answer) b.classList.add("correct");
+});
+
+if(index === q.answer){
+score++;
+document.getElementById("quizFeedback").style.color = "#0c9b65";
+document.getElementById("quizFeedback").textContent = "Correct! " + q.exp;
+} else {
+btn.classList.add("wrong");
+document.getElementById("quizFeedback").style.color = "#d63b3b";
+document.getElementById("quizFeedback").textContent = "Incorrect. " + q.exp;
+}
+
+document.getElementById("bar").style.width = ((current+1) / questions.length * 100) + "%";
+document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion(){
+current++;
+if(current < questions.length){
+loadQuestion();
+} else {
+showResults();
+}
+}
+
+function showResults(){
+show("results");
+const percent = Math.round((score/questions.length)*100);
+
+document.getElementById("scoreBig").textContent = score + "/8";
+document.getElementById("percentText").textContent = "Percentage: " + percent + "%";
+
+let msg = "";
+if(score === 8){
+msg = "Financial Fortress! You’re ready to analyze businesses like a pro.";
+} else if(score >= 5){
+msg = "Strong Foundation! You've got the basics down, but keep an eye on those liabilities.";
+} else {
+msg = "Out of Balance! Remember: Assets = Liabilities + Equity. Try again!";
+}
+
+document.getElementById("resultMessage").textContent = msg;
+}
+</script>
+
+</body>
+</html>
